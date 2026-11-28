@@ -53,7 +53,7 @@ namespace employee.API.Controllers
          }*/
 
         [HttpPut("editEmployee")]
-        public IActionResult EditEmployeeById(EmployeeModel Request, int EmpId)
+        public IActionResult EditEmployeeById([FromQuery] EmployeeModel Request, int EmpId)
         {
             var exitEmployee = _dbContext.EmployeeModels
                 .SingleOrDefault(x => x.empId == EmpId);
